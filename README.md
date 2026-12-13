@@ -1,4 +1,4 @@
-﻿# VentureSprig — startup idea community
+# VentureSprig — startup idea community
 
 VentureSprig is a full-stack website where young founders can create accounts, share startup ideas, and attach PDF pitch decks for the community.
 
@@ -35,3 +35,11 @@ To deploy:
 3. After deployment succeeds, open the onrender.com URL shown on the Render service page.
 
 Free services can spin down when idle, and local files are ephemeral. The database, accounts, and uploaded pitch decks can be lost after a restart or redeploy. This setup is for a demo; use a paid service with persistent storage or a managed database before collecting real user data. Render's current requirements and disk behavior are described in its Web Services and Persistent Disks documentation.
+
+
+The Render Blueprint requests the custom domain cnrreddy.com. After deployment, update the domain DNS records using the exact values shown in the Render service settings, then verify the domain. Render can issue HTTPS after DNS verification.
+
+
+## Educational reference pitch decks
+
+The home page includes three fictional example pitch decks for education, sustainability, and social impact. Download them from the "Pitch decks to learn from" section. They match the site colors: violet, lilac, coral, and warm yellow. They are for learning only. Regenerate the PDFs with `npm run generate:decks`.
