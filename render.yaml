@@ -1,0 +1,15 @@
+﻿services:
+  - type: web
+    name: venturesprig
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/stats
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /tmp/venturesprig-data

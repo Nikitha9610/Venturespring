@@ -1,0 +1,8 @@
+﻿{
+  "name": "venturesprig-idea-community",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VentureSprig startup idea community",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22.13" }
+}

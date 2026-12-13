@@ -1,0 +1,38 @@
+{
+  "users": [],
+  "ideas": [
+    {
+      "id": "1bec65df-ca3b-4905-bfcb-a45b092e5b9d",
+      "title": "StudyLoop",
+      "category": "Education",
+      "stage": "Building a prototype",
+      "summary": "A peer study matching space that helps students find a focused study partner for the subjects they are learning.",
+      "authorName": "Aarav",
+      "userId": null,
+      "deckFile": null,
+      "createdAt": "2026-12-13T07:52:32.447Z"
+    },
+    {
+      "id": "dda01ee2-bd9f-48ab-8f93-9f601bd2fc9b",
+      "title": "SecondServe",
+      "category": "Social impact",
+      "stage": "Researching",
+      "summary": "Connecting local cafes with community fridges so good food can reach people who need it instead of going to waste.",
+      "authorName": "Mira",
+      "userId": null,
+      "deckFile": null,
+      "createdAt": "2026-12-13T07:52:31.447Z"
+    },
+    {
+      "id": "d46cbcfa-cff8-4e97-89df-95d7f12b9b38",
+      "title": "GreenSteps",
+      "category": "Technology",
+      "stage": "Just an idea",
+      "summary": "A simple app that helps neighbourhoods track small climate actions and celebrate the progress they make together.",
+      "authorName": "Dev",
+      "userId": null,
+      "deckFile": null,
+      "createdAt": "2026-12-13T07:52:30.447Z"
+    }
+  ]
+}
