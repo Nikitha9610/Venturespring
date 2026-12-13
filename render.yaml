@@ -1,4 +1,4 @@
-﻿services:
+services:
   - type: web
     name: venturesprig
     runtime: node
@@ -6,6 +6,8 @@
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/stats
+    domains:
+    - cnrreddy.com
     envVars:
       - key: NODE_VERSION
         value: 22.13.0
@@ -13,3 +15,4 @@
         value: production
       - key: DATA_DIR
         value: /tmp/venturesprig-data
+
