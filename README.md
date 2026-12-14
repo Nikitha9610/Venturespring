@@ -43,3 +43,4 @@ The Render Blueprint requests the custom domain cnrreddy.com. After deployment, 
 ## Educational reference pitch decks
 
 The home page includes three fictional example pitch decks for education, sustainability, and social impact. Download them from the "Pitch decks to learn from" section. They match the site colors: violet, lilac, coral, and warm yellow. They are for learning only. Regenerate the PDFs with `npm run generate:decks`.
+
