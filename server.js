@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -247,13 +247,21 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname.startsWith('/api/')) return await api(req, res, url);
     if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'Method not allowed.' });
     const relative = url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname.slice(1));
-    if (!['index.html', 'app.js'].includes(relative)) return json(res, 404, { error: 'Not found.' });
+    const referenceDeck = /^reference-decks\/(studyloop|greensteps|secondserve)-reference\.pdf$/.test(relative);
+    if (!['index.html', 'app.js'].includes(relative) && !referenceDeck) return json(res, 404, { error: 'Not found.' });
     const filePath = path.join(ROOT, relative);
-    if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) return json(res, 404, { error: 'Not found.' });
+    let pdfBody = null;
+    if (referenceDeck && !fs.existsSync(filePath)) {
+      const encodedPath = filePath + '.b64';
+      if (!fs.existsSync(encodedPath)) return json(res, 404, { error: 'Not found.' });
+      pdfBody = Buffer.from(fs.readFileSync(encodedPath, 'utf8').trim(), 'base64');
+    }
+    if (!pdfBody && (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile())) return json(res, 404, { error: 'Not found.' });
     if (req.method === 'GET' && relative === 'index.html') recordPageView();
     const ext = path.extname(filePath);
-    res.writeHead(200, { 'Content-Type': ext === '.html' ? 'text/html; charset=utf-8' : 'text/javascript; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' });
+    res.writeHead(200, { 'Content-Type': ext === '.html' ? 'text/html; charset=utf-8' : ext === '.pdf' ? 'application/pdf' : 'text/javascript; charset=utf-8', ...(ext === '.pdf' ? { 'Content-Disposition': 'attachment' } : {}), 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' });
     if (req.method === 'HEAD') return res.end();
+    if (pdfBody) return res.end(pdfBody);
     fs.createReadStream(filePath).pipe(res);
   } catch (error) {
     if (!res.headersSent) json(res, error.status || 500, { error: error.status ? error.message : 'Something went wrong on the server.' });
@@ -262,4 +270,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => console.log('VentureSprig is running on port ' + PORT));
+
 
